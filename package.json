@@ -1,0 +1,18 @@
+{
+  "author": "Sherif Olabode",
+  "description": "StackProof is a TypeScript full stack reference platform with tenant isolation, role based access, audit hash chains and measured proof.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT",
+  "name": "stackproof",
+  "scripts": {
+    "lines": "node src/cli.ts lines",
+    "seed": "node src/cli.ts seed",
+    "serve": "node src/cli.ts serve",
+    "test": "node --test \"tests/*.test.ts\"",
+    "verify": "node src/cli.ts verify"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
