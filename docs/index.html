@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StackProof Console</title>
+<meta name="description" content="StackProof is a TypeScript full stack reference platform with tenant isolation, role based access and a tamper evident audit chain.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brandMark" aria-hidden="true">S</div>
+    <div>
+      <h1>StackProof</h1>
+      <p>Full stack proof, measured not promised</p>
+    </div>
+  </div>
+  <div class="topActions">
+    <span id="modeBadge" class="badge">Demo mode</span>
+    <button id="connectButton" class="button ghost" type="button">Connect API</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="hero card">
+    <div>
+      <h2>One platform, every layer owned</h2>
+      <p>
+        TypeScript API, SQLite storage, hashed session tokens, role based access,
+        tenant isolation, idempotency keys, rate limiting and an audit hash chain.
+        This console runs in demo mode in your browser, and can connect to a live
+        StackProof API when you run one locally.
+      </p>
+      <div class="heroButtons">
+        <button id="seedButton" class="button primary" type="button">Load demo workspace</button>
+        <button id="catalogueButton" class="button" type="button">View route catalogue</button>
+      </div>
+    </div>
+    <img src="../assets/cover.webp" alt="StackProof premium cover artwork" class="heroCover">
+  </section>
+
+  <section class="statsGrid" aria-label="Workspace statistics">
+    <article class="card stat"><span id="statProjects">0</span><p>Active projects</p></article>
+    <article class="card stat"><span id="statTasks">0</span><p>Total tasks</p></article>
+    <article class="card stat"><span id="statDone">0%</span><p>Completion rate</p></article>
+    <article class="card stat"><span id="statOverdue">0</span><p>Overdue tasks</p></article>
+    <article class="card stat"><span id="statUsers">0</span><p>Workspace members</p></article>
+    <article class="card stat"><span id="statComments">0</span><p>Comments</p></article>
+  </section>
+
+  <section class="columns">
+    <div class="card">
+      <div class="cardHead">
+        <h2>Projects</h2>
+        <button id="newProjectButton" class="button small" type="button">New project</button>
+      </div>
+      <label class="field">
+        <span>Search projects and tasks</span>
+        <input id="searchInput" type="search" placeholder="Type to search">
+      </label>
+      <div id="projectList" class="projectList"></div>
+    </div>
+
+    <div class="card">
+      <div class="cardHead">
+        <h2 id="taskHeading">Tasks</h2>
+        <button id="newTaskButton" class="button small" type="button">New task</button>
+      </div>
+      <div class="filters" role="group" aria-label="Task status filter">
+        <button class="chip active" data-status="all" type="button">All</button>
+        <button class="chip" data-status="todo" type="button">Todo</button>
+        <button class="chip" data-status="doing" type="button">Doing</button>
+        <button class="chip" data-status="review" type="button">Review</button>
+        <button class="chip" data-status="done" type="button">Done</button>
+      </div>
+      <div id="taskList" class="taskList"></div>
+    </div>
+  </section>
+
+  <section class="columns">
+    <div class="card">
+      <h2>Proof table</h2>
+      <table class="proofTable">
+        <tbody id="proofBody"></tbody>
+      </table>
+      <p class="note">
+        Numbers on this page in demo mode come from the demo data in your browser.
+        Repository numbers live in RESULTS.md and come from the test run.
+      </p>
+    </div>
+    <div class="card">
+      <h2>Audit chain</h2>
+      <p class="note">
+        Every write appends a hash linked audit entry. Demo actions below build
+        the same chain shape in the browser so you can see it grow.
+      </p>
+      <div id="auditList" class="auditList"></div>
+    </div>
+  </section>
+
+  <section id="catalogueCard" class="card hidden">
+    <div class="cardHead">
+      <h2>Route catalogue</h2>
+      <button id="closeCatalogue" class="button small ghost" type="button">Close</button>
+    </div>
+    <pre id="catalogueText" class="catalogue"></pre>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>StackProof by Sherif Olabode. MIT licence. Light console, no tracking, no dark mode.</p>
+</footer>
+
+<dialog id="formDialog">
+  <form method="dialog" id="formElement">
+    <h2 id="formTitle">New item</h2>
+    <label class="field">
+      <span id="formLabel">Name</span>
+      <input id="formInput" type="text" required maxlength="180">
+    </label>
+    <label class="field">
+      <span id="formSecondLabel">Detail</span>
+      <input id="formSecondInput" type="text" maxlength="400">
+    </label>
+    <div class="dialogButtons">
+      <button class="button ghost" value="cancel" type="submit">Cancel</button>
+      <button id="formSave" class="button primary" value="save" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
